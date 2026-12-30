@@ -228,12 +228,12 @@ fn redirect_with_cookie(
     let mut resp = StatusCode::FOUND.into_response();
     resp.headers_mut().insert(
         header::LOCATION,
-        HeaderValue::from_str(location).expect("valid redirect location"),
+        HeaderValue::from_str(location).expect("ascii"),
     );
     if let Some(c) = cookie {
         resp.headers_mut().insert(
             header::SET_COOKIE,
-            HeaderValue::from_str(c).expect("valid set-cookie"),
+            HeaderValue::from_str(c).expect("ascii"),
         );
     }
     entry.body_len = 0;

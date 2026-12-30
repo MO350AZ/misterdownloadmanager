@@ -284,6 +284,6 @@ mod tests {
         assert!(!same_party(&fk, &cdn));
         assert!(!same_party(&cdn, &fk));
         assert!(expiring(&cdn));
-        assert_eq!(origin(&cdn, &[fk.clone()]), Some(fk));
+        assert_eq!(origin(&cdn, std::slice::from_ref(&fk)), Some(fk));
     }
 }
