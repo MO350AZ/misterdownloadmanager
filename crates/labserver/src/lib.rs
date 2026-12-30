@@ -7,6 +7,7 @@ pub mod debrid_torrents;
 pub mod drive;
 pub mod faults;
 mod feeds;
+pub mod filekeeper;
 pub mod ftp;
 mod github;
 pub mod growth;
@@ -16,7 +17,6 @@ pub mod httpproxy;
 /// A fake Hugging Face and GitHub API (#1772).
 pub mod hub;
 /// A fake itch.io (#2730).
-pub mod filekeeper;
 pub mod itch;
 pub mod lulustream;
 pub mod mediafire;

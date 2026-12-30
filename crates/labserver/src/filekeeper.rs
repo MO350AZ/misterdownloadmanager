@@ -231,10 +231,8 @@ fn redirect_with_cookie(
         HeaderValue::from_str(location).expect("ascii"),
     );
     if let Some(c) = cookie {
-        resp.headers_mut().insert(
-            header::SET_COOKIE,
-            HeaderValue::from_str(c).expect("ascii"),
-        );
+        resp.headers_mut()
+            .insert(header::SET_COOKIE, HeaderValue::from_str(c).expect("ascii"));
     }
     entry.body_len = 0;
     entry.bytes_sent = 0;
